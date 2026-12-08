@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>치아 형태 퀴즈</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>치아 형태 퀴즈</h1>
+
+    <p id="noScript" role="alert">퀴즈 스크립트가 실행되지 않았습니다. ZIP은 압축을 모두 푼 뒤,
+      index.html을 Chrome이나 Edge로 열어 주세요.</p>
+
+    <section id="start">
+      <form id="setup">
+        <fieldset>
+          <legend>단계</legend>
+          <label><input type="radio" name="mode" value="choice" checked>1단계 · 선택형</label>
+          <label><input type="radio" name="mode" value="written">2단계 · 서술형</label>
+        </fieldset>
+        <label class="row">범위
+          <select name="scope">
+            <option value="all">전체</option>
+            <option value="upper">상악</option>
+            <option value="lower">하악</option>
+            <option value="anterior">전치 (절치·견치)</option>
+            <option value="premolar">소구치</option>
+            <option value="molar">대구치</option>
+          </select>
+        </label>
+        <label class="row">문제 수
+          <select name="count">
+            <option value="10">10문제</option>
+            <option value="20">20문제</option>
+            <option value="0">범위 전체</option>
+          </select>
+        </label>
+        <label><input type="checkbox" name="exam">시험 모드 (문제당 20초, 정답은 끝나고 공개)</label>
+        <button type="submit">시작</button>
+        <button type="button" id="reviewNotes" class="plain">오답만 풀기</button>
+        <button type="button" id="openAtlas" class="plain">도감 보기</button>
+        <button type="button" id="openStats" class="plain">취약점 통계</button>
+        <button type="button" id="resetSeen" class="plain">기록 초기화</button>
+        <p id="resetStatus" role="status"></p>
+      </form>
+    </section>
+
+    <section id="quiz" hidden>
+      <div class="top">
+        <span id="progress"></span>
+        <span id="timer" role="timer"></span>
+        <button type="button" id="quit" class="plain">그만하기</button>
+      </div>
+      <div class="compare">
+        <figure>
+          <img id="image" alt="문제 치아 그림">
+          <figcaption id="imageCaption"></figcaption>
+        </figure>
+        <figure id="picked" hidden>
+          <img id="pickedImage" alt="내가 고른 답의 그림">
+          <figcaption id="pickedCaption"></figcaption>
+        </figure>
+      </div>
+      <form id="answer" autocomplete="off">
+        <fieldset id="fields">
+          <fieldset id="choice">
+            <fieldset><legend>치아 이름</legend><div id="names" class="options"></div></fieldset>
+            <fieldset><legend>치아 면</legend><div id="views" class="options"></div></fieldset>
+          </fieldset>
+          <fieldset id="written">
+            <label class="row">치아 이름
+              <input type="text" id="nameText" required placeholder="예: 상악 제1대구치" spellcheck="false">
+            </label>
+            <label class="row">치아 면
+              <input type="text" id="viewText" required placeholder="예: 근심면" spellcheck="false">
+            </label>
+          </fieldset>
+        </fieldset>
+        <p id="feedback" role="status"></p>
+        <button type="submit" id="submit">확인</button>
+      </form>
+    </section>
+
+    <section id="result" hidden>
+      <h2 id="score"></h2>
+      <ul id="wrongList"></ul>
+      <button type="button" id="retry">틀린 문제 다시 풀기</button>
+      <button type="button" id="home" class="plain">처음으로</button>
+    </section>
+
+    <section id="atlas" hidden>
+      <label class="row">치아 <select id="atlasTooth"></select></label>
+      <h2 id="atlasName"></h2>
+      <div id="atlasViews"></div>
+      <button type="button" id="closeAtlas" class="plain">처음으로</button>
+    </section>
+
+    <section id="stats" hidden>
+      <h2 id="statsTitle"></h2>
+      <p id="statsEmpty">아직 푼 문제가 없습니다.</p>
+      <div id="statsTables">
+        <table><caption>치아별 (이름 맞힘)</caption><tbody id="toothStats"></tbody></table>
+        <table><caption>면별 (면 맞힘)</caption><tbody id="viewStats"></tbody></table>
+      </div>
+      <button type="button" id="closeStats" class="plain">처음으로</button>
+    </section>
+  </main>
+  <script src="data.js"></script>
+  <script src="quiz.js"></script>
+</body>
+</html>
